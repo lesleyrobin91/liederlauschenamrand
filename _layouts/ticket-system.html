@@ -14,22 +14,9 @@ layout: default
  
 </section>
 
-{% if page.language == "polish" %}
-
-<!-- Ticketsystem-->
-<section class="padded-1 center capped-width-narrow">
-    <h1 class="bold editable padded-1"> {{ page.headline }} </h1>
-    <a href="https://infield.live/festivals/liederlauschen-am-rand/?booking=true" class="button button-light margin-b-1"> Bilety </a>
-    <div class="bg-light" id="{{ page.widget }}"></div> 
-</section>
-
-{% else %}
-
 <!-- Ticketsystem-->
 <section class="padded-1 center capped-width-narrow">
     <h1 class="bold padded-1"> {{ page.headline }} </h1>
     <a href="https://infield.live/festivals/liederlauschen-am-rand/?booking=true" class="button button-light margin-b-1"> Tickets </a>
     <div class="bg-light" id="{{ page.widget }}"></div> 
 </section>
-
-{% endif %}

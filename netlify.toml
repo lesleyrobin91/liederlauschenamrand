@@ -1,0 +1,20 @@
+# Umleitungen fuer die alte polnische Version (/pl/).
+# Die Uebersetzung laeuft jetzt ueber Weglot auf den deutschen Seiten.
+# Die erste passende Regel gewinnt, deshalb steht die speziellere zuerst.
+
+# Polnische Programmseiten hatten andere Namen als die deutschen -> Programmuebersicht
+[[redirects]]
+  from = "/pl/programm/*"
+  to = "/programm"
+  status = 301
+
+# Alle uebrigen polnischen Seiten -> gleichnamige deutsche Seite (/pl/tickets -> /tickets, /pl -> /)
+[[redirects]]
+  from = "/pl/*"
+  to = "/:splat"
+  status = 301
+
+[[redirects]]
+  from = "/pl"
+  to = "/"
+  status = 301
