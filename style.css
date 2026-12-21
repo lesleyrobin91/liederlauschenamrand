@@ -253,15 +253,13 @@ p:last-child {
     font-family: 'Didot', Georgia, serif;
 }
 
-.fas {
-    color: #333333; 
-    margin-left: 0.5rem;
+/* Icons im Footer (Inline-SVG statt Font Awesome) */
+.icon {
+    width: 1em;
+    height: 1em;
+    fill: currentColor;
+    vertical-align: -0.125em;
 }
-
-.fas:hover { 
-    cursor: pointer;
-    color: #EF2751;
- }
 
 
  /* hamburger nav */
