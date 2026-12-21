@@ -1,75 +1,83 @@
-// Hamburger nav
-$('.hamburger-button').click(function(){
-    $('.mobile-menu').fadeToggle(100);
-    $(this).toggleClass('active');
-});
+// Hamburger nav: mobiles Vollbild-Menü öffnen und schließen
+var menuButton = document.querySelector('.hamburger-button');
+var mobileMenu = document.querySelector('.mobile-menu');
 
-// initializing the pop-up gallery
-lightGallery(document.getElementById('lightgallery'), {
-    download: false,
-    speed: 500
+function setMenu(open) {
+  mobileMenu.classList.toggle('is-open', open);
+  menuButton.classList.toggle('active', open);
+  document.body.classList.toggle('menu-open', open);
+  menuButton.innerHTML = open ? '&#10005;' : '&#9776;';
+  menuButton.setAttribute('aria-expanded', open);
+}
+
+if (menuButton && mobileMenu) {
+  // Klick auf ☰ bzw. ✕
+  menuButton.addEventListener('click', function () {
+    setMenu(!mobileMenu.classList.contains('is-open'));
   });
-  
-  lightGallery(document.getElementById('lightgallery-2'), {
-    download: false,
-    speed: 500
+
+  // Klick auf einen Menüpunkt schließt das Menü
+  mobileMenu.querySelectorAll('a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      setMenu(false);
+    });
   });
 
-
-// filterable gallery
-$('#portfolio-filter span').click(function(){
-    
-  // Remove class 'active' from any <span> that is currently active 
-  $('#portfolio-filter .active').removeClass('active');
-    
-  // give this <span> that was clicked on a class of 'active' 
-  $(this).addClass('active');
-
-  // get the name of the category from this <span>, remove up to two spaces from the text and replace them with dashes, and make it lowercase 
-  var filterVal = $(this).text().replace(' ','-').replace(' ','-').toLowerCase();
-
-  // This is something new, it's an 'each' function which basically iterates through each element that matches the selector and applies the function one by one.
-  $('#filterable-gallery .gallery-item').each(function() {
-    
-    // If the filter value that they have clicked on is 'all' then remove the class of hidden from each gallery-item. 
-    if (filterVal == 'alle-tage') {
-      $(this).removeClass('hidden');
-    }
-    
-    // If it's not all, then 
-    else {
-      if($(this).hasClass(filterVal)) {
-        $(this).removeClass('hidden'); // show those that have the filter class
-      }
-      else {
-        $(this).addClass('hidden'); // hide those that do not have the filter
-      }
-    }
+  // Escape-Taste schließt das Menü
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') setMenu(false);
   });
-});
+}
 
-//click-show
-$('.show-hide').click(function(){
-
-  $('.clickshow').fadeToggle();
-
-});
-
-// sticky header
-// When the user scrolls the page, execute myFunction
-window.onscroll = function() {myFunction()};
-
-// Get the header
-var header = document.getElementById("myHeader");
-
-// Get the offset position of the navbar
-var sticky = header.offsetTop;
-
-// Add the sticky class to the header when you reach its scroll position. Remove "sticky" when you leave the scroll position
-function myFunction() {
-  if (window.pageYOffset > sticky) {
-    header.classList.add("sticky");
-  } else {
-    header.classList.remove("sticky");
+// Pop-up-Galerie (Lightbox): nur starten, wenn es die Galerie auf der Seite gibt
+['lightgallery', 'lightgallery-2'].forEach(function (id) {
+  var gallery = document.getElementById(id);
+  if (gallery) {
+    lightGallery(gallery, {
+      download: false,
+      speed: 500
+    });
   }
+});
+
+
+// Tagesfilter im Programm (Alle Tage / Freitag / Samstag / Sonntag)
+var filter = document.getElementById('portfolio-filter');
+
+if (filter) {
+  filter.querySelectorAll('span').forEach(function (span) {
+    span.addEventListener('click', function () {
+
+      // Markierung vom bisher aktiven Tag entfernen und den geklickten Tag markieren
+      var active = filter.querySelector('.active');
+      if (active) active.classList.remove('active');
+      span.classList.add('active');
+
+      // Text des Tages in einen Klassennamen umwandeln: "Alle Tage" -> "alle-tage"
+      var filterVal = span.textContent.trim().replace(/\s+/g, '-').toLowerCase();
+
+      // Jede Kachel zeigen oder verstecken
+      document.querySelectorAll('#filterable-gallery .gallery-item').forEach(function (item) {
+        var show = filterVal === 'alle-tage' || item.classList.contains(filterVal);
+        item.classList.toggle('hidden', !show);
+      });
+    });
+  });
+}
+
+// Sticky Header: Header bleibt beim Scrollen oben am Bildschirm
+var header = document.getElementById('myHeader');
+
+if (header) {
+  var stickyStart = header.offsetTop;
+  var ticking = false;
+
+  window.addEventListener('scroll', function () {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () {
+      header.classList.toggle('sticky', window.pageYOffset > stickyStart);
+      ticking = false;
+    });
+  }, { passive: true });
 }

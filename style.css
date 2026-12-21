@@ -277,32 +277,50 @@ p:last-child {
     z-index: 5;
 }
 
-.mobile-menu li{
-    display: block;
-    width: 100%;
+/* Mobiles Menü: Vollbild, wird per JavaScript mit der Klasse .is-open geöffnet */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    background-color: #F9F7F3;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.mobile-menu.is-open {
+    opacity: 1;
+    visibility: visible;
+}
+
+.mobile-menu li {
+    float: none;
+    width: auto;
     white-space: nowrap;
 }
 
-.mobile-menu {
-    display: none; 
-    background-color: #F9F7F3; 
-    padding: 5%;
-    position: fixed; 
-    top: 0;
-    left: 70%;
-    right: 0;
-    text-align: right;
-    z-index: 3;
-    padding-top: 10%;
+.mobile-menu a {
+    display: block;
+    padding: 0.8rem 1rem;
+    color: inherit;
+    text-decoration: none;
+    font-weight: normal;
+    font-size: 1.8rem;
 }
 
-.mobile-menu a {
-    text-decoration: none; 
-    color: inherit; 
-    padding: 1rem 5%;
-    display: block;
-    font-weight: normal;
-    font-size: 1.2rem;
+/* Seite dahinter nicht scrollen, solange das Menü offen ist */
+body.menu-open {
+    overflow: hidden;
 }
 
 .drop-down {
@@ -752,8 +770,6 @@ form label{
     .mob-footer { font-size: 0.9rem; }
     .mob-center { text-align: center; }
     .mob-padded { padding: 0.5rem 2rem; }
-
-    .mobile-narrower { left: 80%; }
     
     #mob-height {  min-height: 70vw; }
 
@@ -784,8 +800,6 @@ form label{
     .xs-vertical { right: 30%; }
 
     .xs-other { right: -33%; }
-
-    #mobile-wider { left: 70%; }
 
     .img-logo {
         max-width: 50%;
