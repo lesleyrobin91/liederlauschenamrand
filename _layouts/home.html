@@ -3,7 +3,7 @@ layout: default
 ---
 <!-- Intro Banner -->
 {% for item in page.banner %}
-<section class="grid padded bg-image {{ item.overlay }} tall-80" style="background-image: url('{{item.background_image}}');">
+<section class="grid padded bg-image {{ item.overlay }} tall-80" style="background-image: url('{{ item.background_image | resize: 2000 }}');">
 {% endfor %}
 
     <div class="col-12-middle center padded-1">
@@ -45,7 +45,7 @@ layout: default
 
 <!--------------- PAR Section --------------->
 {% for item in page.programm %}
-<section class="grid-center-middle padded-1 tall-70 bg-image bg-overlay" style="background-image: url('{{item.background_image}}');">
+<section class="grid-center-middle padded-1 tall-70 bg-image bg-overlay" style="background-image: url('{{ item.background_image | resize: 1800 }}');">
 
     <div class="col-9_sm-12-bottom center padded white">
         <h2 class="white">{{ item.title }}</h2>
@@ -67,8 +67,8 @@ layout: default
 
       {% for item in page.gallery %}
             
-      <a class="{{item.column-size}}" href="{{item.background_image}}"> 
-        <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{item.background_image}}');"> </div>
+      <a class="{{item.column-size}}" href="{{ item.background_image | resize: 1600 }}"> 
+        <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{ item.background_image | resize: 800 }}');"> </div>
       </a>
     
       {% endfor %}
@@ -80,7 +80,7 @@ layout: default
 
 <!--------------- NAR Section --------------->
 {% for item in page.natur %}
-<section class="grid-center-middle padded-1 tall-70 bg-image bg-overlay" style="background-image: url('{{item.background_image}}');">
+<section class="grid-center-middle padded-1 tall-70 bg-image bg-overlay" style="background-image: url('{{ item.background_image | resize: 1800 }}');">
 
   <section class="capped-width">
     <div class="col-9_sm-12-bottom center padded white">
