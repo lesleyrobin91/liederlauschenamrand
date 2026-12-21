@@ -6,7 +6,7 @@ layout: default
 
     {% for item in page.banner %}
     <div class="{{item.column-size}}"> 
-        <div class="bg-image {{item.aspect-ratio}} {{ item.overlay }}" style="background-image: url('{{item.background_image}}');"> 
+        <div class="bg-image {{item.aspect-ratio}} {{ item.overlay }}" style="background-image: url('{{ item.background_image | resize: 1800 }}');"> 
         </div>
     </div>
     {% endfor %}
@@ -36,8 +36,8 @@ layout: default
 
         {% for item in page.gallery %}
             
-        <a class="{{item.column-size}}" href="{{item.background_image}}"> 
-            <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{item.background_image}}');"> 
+        <a class="{{item.column-size}}" href="{{ item.background_image | resize: 1600 }}"> 
+            <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
             </div>
         </a>
         
@@ -87,8 +87,8 @@ layout: default
     
             {% for item in page.gallery-two %}
                 
-            <a class="{{item.column-size}}" href="{{item.background_image}}"> 
-                <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{item.background_image}}');"> 
+            <a class="{{item.column-size}}" href="{{ item.background_image | resize: 1600 }}"> 
+                <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
                 </div>
             </a>
             
