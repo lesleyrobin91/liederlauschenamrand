@@ -18,5 +18,14 @@ layout: default
 <section class="padded-1 center capped-width-narrow">
     <h1 class="bold padded-1"> {{ page.headline }} </h1>
     <a href="https://infield.live/festivals/liederlauschen-am-rand/?booking=true" class="button button-light margin-b-1"> Tickets </a>
-    <div class="bg-light" id="{{ page.widget }}"></div> 
+    
+    {% comment %}
+    GoOut-Ticket-Widget: aktuell aus, Tickets laufen über infield (Button oben).
+    Wieder einschalten: in tickets.html oben in den Seiten-Daten "widget: goout-widget" eintragen.
+    Dann lädt default.html das GoOut-Skript und es füllt diesen Platzhalter.
+    {% endcomment %}
+    {% if page.widget %}
+        <div class="bg-light" id="{{ page.widget }}"></div>
+    {% endif %} 
+    
 </section>
