@@ -6,7 +6,7 @@ layout: default
 
     {% for item in page.banner %}
     <div class="{{item.column-size}}"> 
-        <div class="bg-image {{item.aspect-ratio}} {{ item.overlay }}" style="background-image: url('{{item.background_image}}');"> 
+        <div class="bg-image {{item.aspect-ratio}} {{ item.overlay }}" style="background-image: url('{{ item.background_image | resize: 1800 }}');"> 
         </div>
     </div>
     {% endfor %}
@@ -57,7 +57,7 @@ layout: default
      {% for item in page.bands %}
        <div class="col-4_sm-6_xs-12 padded-2 {{ item.type }} gallery-item">
           <a href="{{ item.url }}">
-             <div class="bg-image" style="background-image: url('{{item.background_image}}');"> 
+             <div class="bg-image" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
                 <div class="overlay" id="mob-height"> </div>
              </div>
              <h3 class="center {{ item.tag }}"> {{ item.name }} </h3>   
@@ -84,7 +84,7 @@ layout: default
       {% for item in page.workshops %}
       <div class="col-4_sm-6_xs-12 padded-2 {{ item.type }} gallery-item">
          <a href="{{ item.url }}">  <!--  hier war vorher eine class="workshop", wenn ohne Bild-->
-            <div class="bg-image" style="background-image: url('{{item.background_image}}');"> 
+            <div class="bg-image" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
                <div class="overlay" id="mob-height"> </div>
             </div>
             <h3 class="center"> {{ item.title }} </h3>  
@@ -104,8 +104,8 @@ layout: default
  
         {% for item in page.gallery %}
             
-        <a class="{{item.column-size}}" href="{{item.background_image}}"> 
-            <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{item.background_image}}');"> 
+        <a class="{{item.column-size}}" href="{{ item.background_image | resize: 1600 }}"> 
+            <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
             </div>
         </a>
         
