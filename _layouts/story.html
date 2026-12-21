@@ -37,7 +37,7 @@ layout: default
         {% for item in page.gallery %}
             
         <a class="{{item.column-size}}" href="{{ item.background_image | resize: 1600 }}"> 
-            <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
+            <div class="bg-image {{item.aspect-ratio}} has-img"><img src="{{ item.background_image | resize: 800 }}" alt="" loading="lazy" decoding="async"> 
             </div>
         </a>
         
@@ -88,7 +88,7 @@ layout: default
             {% for item in page.gallery-two %}
                 
             <a class="{{item.column-size}}" href="{{ item.background_image | resize: 1600 }}"> 
-                <div class="bg-image {{item.aspect-ratio}}" style="background-image: url('{{ item.background_image | resize: 800 }}');"> 
+                <div class="bg-image {{item.aspect-ratio}} has-img"><img src="{{ item.background_image | resize: 800 }}" alt="" loading="lazy" decoding="async"> 
                 </div>
             </a>
             
